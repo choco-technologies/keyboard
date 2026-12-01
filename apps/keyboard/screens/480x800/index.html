@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Keyboard</title><link rel="stylesheet" href="../../assets/fonts/inter.css"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:#fff;font:16px Inter,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none}
+#kb{width:480px;height:290px;position:relative;overflow:hidden;background:#1b2236}
+.key{position:absolute;height:65px;border-radius:12px;font-size:28px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.k{background:#2d3654;border:1px solid #ffffff1c}
+.f{background:#232b45;color:#c2d0eb;border:1px solid #ffffff14}
+.e{background:#43a58a;color:#fff}
+</style></head><body>
+<div id="kb">
+<button class="key k" id="b0" style="left:6px;top:6px;width:41px"><span id="t0"></span></button>
+<button class="key k" id="b1" style="left:53px;top:6px;width:41px"><span id="t1"></span></button>
+<button class="key k" id="b2" style="left:101px;top:6px;width:41px"><span id="t2"></span></button>
+<button class="key k" id="b3" style="left:148px;top:6px;width:41px"><span id="t3"></span></button>
+<button class="key k" id="b4" style="left:196px;top:6px;width:41px"><span id="t4"></span></button>
+<button class="key k" id="b5" style="left:243px;top:6px;width:41px"><span id="t5"></span></button>
+<button class="key k" id="b6" style="left:290px;top:6px;width:41px"><span id="t6"></span></button>
+<button class="key k" id="b7" style="left:338px;top:6px;width:41px"><span id="t7"></span></button>
+<button class="key k" id="b8" style="left:385px;top:6px;width:41px"><span id="t8"></span></button>
+<button class="key k" id="b9" style="left:433px;top:6px;width:41px"><span id="t9"></span></button>
+<button class="key k" id="b10" style="left:6px;top:77px;width:47px"><span id="t10"></span></button>
+<button class="key k" id="b11" style="left:59px;top:77px;width:47px"><span id="t11"></span></button>
+<button class="key k" id="b12" style="left:111px;top:77px;width:47px"><span id="t12"></span></button>
+<button class="key k" id="b13" style="left:164px;top:77px;width:47px"><span id="t13"></span></button>
+<button class="key k" id="b14" style="left:217px;top:77px;width:47px"><span id="t14"></span></button>
+<button class="key k" id="b15" style="left:269px;top:77px;width:47px"><span id="t15"></span></button>
+<button class="key k" id="b16" style="left:322px;top:77px;width:47px"><span id="t16"></span></button>
+<button class="key k" id="b17" style="left:375px;top:77px;width:47px"><span id="t17"></span></button>
+<button class="key k" id="b18" style="left:427px;top:77px;width:47px"><span id="t18"></span></button>
+<button class="key f" id="b19" style="left:6px;top:148px;width:63px"><span id="t19"></span></button>
+<button class="key k" id="b20" style="left:75px;top:148px;width:42px"><span id="t20"></span></button>
+<button class="key k" id="b21" style="left:123px;top:148px;width:42px"><span id="t21"></span></button>
+<button class="key k" id="b22" style="left:171px;top:148px;width:42px"><span id="t22"></span></button>
+<button class="key k" id="b23" style="left:219px;top:148px;width:42px"><span id="t23"></span></button>
+<button class="key k" id="b24" style="left:267px;top:148px;width:42px"><span id="t24"></span></button>
+<button class="key k" id="b25" style="left:315px;top:148px;width:42px"><span id="t25"></span></button>
+<button class="key k" id="b26" style="left:363px;top:148px;width:42px"><span id="t26"></span></button>
+<button class="key f" id="b27" style="left:411px;top:148px;width:63px"><span id="t27"></span></button>
+<button class="key f" id="b28" style="left:6px;top:219px;width:66px"><span id="t28"></span></button>
+<button class="key k" id="b29" style="left:78px;top:219px;width:44px"><span id="t29"></span></button>
+<button class="key k" id="b30" style="left:127px;top:219px;width:175px"><span id="t30"></span></button>
+<button class="key k" id="b31" style="left:309px;top:219px;width:44px"><span id="t31"></span></button>
+<button class="key e" id="b32" style="left:358px;top:219px;width:66px"><span id="t32"></span></button>
+<button class="key f" id="b33" style="left:430px;top:219px;width:44px"><span id="t33"></span></button>
+</div><script src="../../assets/dmod.js"></script><script>
+const $=id=>document.getElementById(id);
+const CHARS=' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÓóĄąĆćĘęŁłŃńŚśŹźŻż↵⇧⌫';
+dmod.prop('l0','');dmod.onchange('l0',()=>{$('t0').innerText=dmod.get('l0');});
+dmod.prop('l1','');dmod.onchange('l1',()=>{$('t1').innerText=dmod.get('l1');});
+dmod.prop('l2','');dmod.onchange('l2',()=>{$('t2').innerText=dmod.get('l2');});
+dmod.prop('l3','');dmod.onchange('l3',()=>{$('t3').innerText=dmod.get('l3');});
+dmod.prop('l4','');dmod.onchange('l4',()=>{$('t4').innerText=dmod.get('l4');});
+dmod.prop('l5','');dmod.onchange('l5',()=>{$('t5').innerText=dmod.get('l5');});
+dmod.prop('l6','');dmod.onchange('l6',()=>{$('t6').innerText=dmod.get('l6');});
+dmod.prop('l7','');dmod.onchange('l7',()=>{$('t7').innerText=dmod.get('l7');});
+dmod.prop('l8','');dmod.onchange('l8',()=>{$('t8').innerText=dmod.get('l8');});
+dmod.prop('l9','');dmod.onchange('l9',()=>{$('t9').innerText=dmod.get('l9');});
+dmod.prop('l10','');dmod.onchange('l10',()=>{$('t10').innerText=dmod.get('l10');});
+dmod.prop('l11','');dmod.onchange('l11',()=>{$('t11').innerText=dmod.get('l11');});
+dmod.prop('l12','');dmod.onchange('l12',()=>{$('t12').innerText=dmod.get('l12');});
+dmod.prop('l13','');dmod.onchange('l13',()=>{$('t13').innerText=dmod.get('l13');});
+dmod.prop('l14','');dmod.onchange('l14',()=>{$('t14').innerText=dmod.get('l14');});
+dmod.prop('l15','');dmod.onchange('l15',()=>{$('t15').innerText=dmod.get('l15');});
+dmod.prop('l16','');dmod.onchange('l16',()=>{$('t16').innerText=dmod.get('l16');});
+dmod.prop('l17','');dmod.onchange('l17',()=>{$('t17').innerText=dmod.get('l17');});
+dmod.prop('l18','');dmod.onchange('l18',()=>{$('t18').innerText=dmod.get('l18');});
+dmod.prop('l19','');dmod.onchange('l19',()=>{$('t19').innerText=dmod.get('l19');});
+dmod.prop('l20','');dmod.onchange('l20',()=>{$('t20').innerText=dmod.get('l20');});
+dmod.prop('l21','');dmod.onchange('l21',()=>{$('t21').innerText=dmod.get('l21');});
+dmod.prop('l22','');dmod.onchange('l22',()=>{$('t22').innerText=dmod.get('l22');});
+dmod.prop('l23','');dmod.onchange('l23',()=>{$('t23').innerText=dmod.get('l23');});
+dmod.prop('l24','');dmod.onchange('l24',()=>{$('t24').innerText=dmod.get('l24');});
+dmod.prop('l25','');dmod.onchange('l25',()=>{$('t25').innerText=dmod.get('l25');});
+dmod.prop('l26','');dmod.onchange('l26',()=>{$('t26').innerText=dmod.get('l26');});
+dmod.prop('l27','');dmod.onchange('l27',()=>{$('t27').innerText=dmod.get('l27');});
+dmod.prop('l28','');dmod.onchange('l28',()=>{$('t28').innerText=dmod.get('l28');});
+dmod.prop('l29','');dmod.onchange('l29',()=>{$('t29').innerText=dmod.get('l29');});
+dmod.prop('l30','');dmod.onchange('l30',()=>{$('t30').innerText=dmod.get('l30');});
+dmod.prop('l31','');dmod.onchange('l31',()=>{$('t31').innerText=dmod.get('l31');});
+dmod.prop('l32','');dmod.onchange('l32',()=>{$('t32').innerText=dmod.get('l32');});
+dmod.prop('l33','');dmod.onchange('l33',()=>{$('t33').innerText=dmod.get('l33');});
+$('b0').onclick=()=>dmod.emit('tap',0);
+$('b1').onclick=()=>dmod.emit('tap',1);
+$('b2').onclick=()=>dmod.emit('tap',2);
+$('b3').onclick=()=>dmod.emit('tap',3);
+$('b4').onclick=()=>dmod.emit('tap',4);
+$('b5').onclick=()=>dmod.emit('tap',5);
+$('b6').onclick=()=>dmod.emit('tap',6);
+$('b7').onclick=()=>dmod.emit('tap',7);
+$('b8').onclick=()=>dmod.emit('tap',8);
+$('b9').onclick=()=>dmod.emit('tap',9);
+$('b10').onclick=()=>dmod.emit('tap',10);
+$('b11').onclick=()=>dmod.emit('tap',11);
+$('b12').onclick=()=>dmod.emit('tap',12);
+$('b13').onclick=()=>dmod.emit('tap',13);
+$('b14').onclick=()=>dmod.emit('tap',14);
+$('b15').onclick=()=>dmod.emit('tap',15);
+$('b16').onclick=()=>dmod.emit('tap',16);
+$('b17').onclick=()=>dmod.emit('tap',17);
+$('b18').onclick=()=>dmod.emit('tap',18);
+$('b19').onclick=()=>dmod.emit('tap',19);
+$('b20').onclick=()=>dmod.emit('tap',20);
+$('b21').onclick=()=>dmod.emit('tap',21);
+$('b22').onclick=()=>dmod.emit('tap',22);
+$('b23').onclick=()=>dmod.emit('tap',23);
+$('b24').onclick=()=>dmod.emit('tap',24);
+$('b25').onclick=()=>dmod.emit('tap',25);
+$('b26').onclick=()=>dmod.emit('tap',26);
+$('b27').onclick=()=>dmod.emit('tap',27);
+$('b28').onclick=()=>dmod.emit('tap',28);
+$('b29').onclick=()=>dmod.emit('tap',29);
+$('b30').onclick=()=>dmod.emit('tap',30);
+$('b31').onclick=()=>dmod.emit('tap',31);
+$('b32').onclick=()=>dmod.emit('tap',32);
+$('b33').onclick=()=>dmod.emit('tap',33);
+</script></body></html>

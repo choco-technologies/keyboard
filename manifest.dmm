@@ -1,0 +1,6 @@
+# Include dynamically generated versions list from latest release
+$include https://github.com/choco-technologies/keyboard/releases/download/vlatest/versions.dmm
+
+# Module entries with version placeholder - will be expanded by $version-available
+libkeyboard https://github.com/choco-technologies/keyboard/releases/download/v<version>/libkeyboard-v<version>-<arch_name>.zip
+keyboard https://github.com/choco-technologies/keyboard/releases/download/v<version>/keyboard-v<version>-<arch_name>.zip
