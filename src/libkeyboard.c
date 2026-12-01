@@ -88,17 +88,24 @@ static void default_name(char* name, size_t size)
         Dmod_SnPrintf(name, size, "%s", DEFAULT_LAYOUT);
 }
 
-/* <root>/keyboards/<name>.ini of one cfg directory */
-static int load_from(libkeyboard_t kb, const char* root, const char* name)
+/* The layout of a name in one cfg directory: where the installer puts the files of a module (<root>/keyboards/libkeyboard/<name>.ini,
+   the module's own directory, as the keymaps of libinput are), else directly in <root>/keyboards/<name>.ini */
+static int load_path(libkeyboard_t kb, const char* root, const char* dir, const char* name)
 {
-    size_t size = strlen(root) + strlen(name) + 16u;
+    size_t size = strlen(root) + strlen(dir) + strlen(name) + 16u;
     char* path = Dmod_Malloc(size);
     if (path == NULL)
         return -ENOMEM;
-    Dmod_SnPrintf(path, size, "%s/keyboards/%s.ini", root, name);
+    Dmod_SnPrintf(path, size, "%s/keyboards/%s%s.ini", root, dir, name);
     int ret = libkeyboard_load(kb, path);
     Dmod_Free(path);
     return ret;
+}
+
+static int load_from(libkeyboard_t kb, const char* root, const char* name)
+{
+    int ret = load_path(kb, root, "libkeyboard/", name);
+    return (ret == -ENOENT) ? load_path(kb, root, "", name) : ret;
 }
 
 /* The cfg directory of the environment, or else the one of the system and the one of the external flash (where it is not read-only) */
