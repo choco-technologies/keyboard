@@ -91,6 +91,6 @@ struct libkeyboard* kb_create(const libkeyboard_sink_t* sink);
 void kb_destroy(struct libkeyboard* kb);
 
 /* input.c */
-libkeyboard_t kb_input_create(const char* display);
+libkeyboard_t kb_input_create(const char* path);
 
 #endif

@@ -5,7 +5,7 @@ on a screen). The keys are posted as the events of a virtual keyboard to libinpu
 a hardware keyboard.
 
 ```
-keyboard [--display NAME] [--layout NAME]
+keyboard [--display NAME] [--node PATH] [--layout NAME]
 ```
 
 - [Architecture](docs/architecture.md)

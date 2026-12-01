@@ -19,18 +19,18 @@ The on-screen keyboard is two modules of one repository:
 
 ## The keyboard is an input device
 
-The keys do not go to a special channel. `libkeyboard` posts them as the events of a **virtual keyboard**: a libinput *feed*
-(`libinput_feed_create()` on the input group of the display the strip is on, `libinput_feed_post_key()`). For everything that reads
-the input - dmview, an application, the symbols keyboard - they are the same events as the ones of a hardware keyboard, with the same
-keymap and language. So:
+The keys do not go to a special channel. `libkeyboard` writes them to the node of a **virtual keyboard** - a device of the driver
+[dmvinput](https://github.com/choco-technologies/dmvinput) (`/dev/dmvinput0`; `write(dmdrvi_key_event_t)`). From there the keys take the way of
+the keys of any keyboard: `inputd@dmvinput0` (started by the rule of the class `input`) -> libinput (keymap, language) -> dmview, which gives the
+events of the inputs of a group to the display of that group -> the application that has the focus. So:
 
 - an application needs no support for the on-screen keyboard; there is no "show keyboard" API, no text field protocol;
 - the hardware keyboard and the screen one work at the same time;
-- the group decides who gets the keys: the keyboard of a display types into the application of that display (the same way as
-  dmview matches the events to a display).
+- the group of the device (its `friends_group` in the configuration of the board) decides which display the keys are for;
+- the on-screen keyboard is one writer of the node; a remote keyboard or a test can be another.
 
-The sink (`libkeyboard_sink_t`: `post`, `end`, `context`) is what the library posts to. `libkeyboard_create_for_display()` makes the
-libinput one; `libkeyboard_create()` takes any other (the tests use one that records, a program could send the keys to a network).
+The sink (`libkeyboard_sink_t`: `post`, `end`, `context`) is what the library posts to. `libkeyboard_create_for_node()` makes the one that
+writes to a node; `libkeyboard_create()` takes any other (the tests use one that records).
 
 ## Layouts are data
 

@@ -53,11 +53,11 @@ typedef struct
 dmod_libkeyboard_api(1.0, libkeyboard_t, _create, ( const libkeyboard_sink_t* sink ));
 
 /**
- * A keyboard on the display `display` (its name in /dev, "dmlcdtft0"; the name of a rent, "dmlcdtft0/5", is the display of it):
- * its keys go into libinput as the keys of a keyboard of that display - dmview of the display hands them to its application.
- * NULL when there is no such display, no libinput or no memory.
+ * A keyboard that types into a virtual keyboard: `path` is the node of a dmvinput device (e.g. "/dev/dmvinput0"). Its keys come out of the node to
+ * everything that reads input, as the keys of a keyboard of the display the device is for.
+ * NULL when the node cannot be opened or there is no memory.
  */
-dmod_libkeyboard_api(1.0, libkeyboard_t, _create_for_display, ( const char* display ));
+dmod_libkeyboard_api(1.0, libkeyboard_t, _create_for_node, ( const char* path ));
 
 /** Lets go of the keys that are down, ends the sink. Safe with NULL. */
 dmod_libkeyboard_api(1.0, void, _destroy, ( libkeyboard_t kb ));

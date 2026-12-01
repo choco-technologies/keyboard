@@ -91,13 +91,13 @@ target_include_directories(${DMOD_MODULE_NAME}_if INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-# dmdrvi:   the ioctls of a node (the group of a display), the types of the keys.
+# dmdrvi:   the types of the key events written to the node.
 # dmini:    the file of a layout.
-# libinput: where the keys go (libinput_feed_*), the language that chooses the layout.
+# libinput: the language that chooses the layout.
 # dmosi:    the clock of the key events.
 # dmvfs:    (+ dmfsi, its headers) the files.
 dmod_link_modules(${DMOD_MODULE_NAME}
-    dmdrvi@>=2.5
+    dmdrvi@>=2.13
     dmfsi
     dmini
     dmosi

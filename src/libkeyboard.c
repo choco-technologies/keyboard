@@ -6,6 +6,7 @@
 #include <string.h>
 
 #define CFG_DIR_DEFAULT     "/cfg"
+#define CFG_DIR_EXT         "/ext/cfg"
 #define CFG_DIR_ENV         "LIBKEYBOARD_CFG_DIR"
 #define DEFAULT_LAYOUT      "en"
 
@@ -54,9 +55,9 @@ dmod_libkeyboard_api_declaration(1.0, libkeyboard_t, _create, ( const libkeyboar
     return kb_create(sink);
 }
 
-dmod_libkeyboard_api_declaration(1.0, libkeyboard_t, _create_for_display, ( const char* display ))
+dmod_libkeyboard_api_declaration(1.0, libkeyboard_t, _create_for_node, ( const char* path ))
 {
-    return kb_input_create(display);
+    return kb_input_create(path);
 }
 
 dmod_libkeyboard_api_declaration(1.0, void, _destroy, ( libkeyboard_t kb ))
@@ -87,6 +88,29 @@ static void default_name(char* name, size_t size)
         Dmod_SnPrintf(name, size, "%s", DEFAULT_LAYOUT);
 }
 
+/* <root>/keyboards/<name>.ini of one cfg directory */
+static int load_from(libkeyboard_t kb, const char* root, const char* name)
+{
+    size_t size = strlen(root) + strlen(name) + 16u;
+    char* path = Dmod_Malloc(size);
+    if (path == NULL)
+        return -ENOMEM;
+    Dmod_SnPrintf(path, size, "%s/keyboards/%s.ini", root, name);
+    int ret = libkeyboard_load(kb, path);
+    Dmod_Free(path);
+    return ret;
+}
+
+/* The cfg directory of the environment, or else the one of the system and the one of the external flash (where it is not read-only) */
+static int load_from_cfg(libkeyboard_t kb, const char* name)
+{
+    const char* env = Dmod_GetEnv(CFG_DIR_ENV);
+    if (env != NULL && env[0] != '\0')
+        return load_from(kb, env, name);
+    int ret = load_from(kb, CFG_DIR_DEFAULT, name);
+    return (ret == -ENOENT) ? load_from(kb, CFG_DIR_EXT, name) : ret;
+}
+
 dmod_libkeyboard_api_declaration(1.0, int, _load_named, ( libkeyboard_t kb, const char* name ))
 {
     char language[LIBINPUT_LANGUAGE_MAX];
@@ -95,21 +119,12 @@ dmod_libkeyboard_api_declaration(1.0, int, _load_named, ( libkeyboard_t kb, cons
         default_name(language, sizeof(language));
         name = language;
     }
-    const char* cfg = Dmod_GetEnv(CFG_DIR_ENV);
-    cfg = (cfg != NULL && cfg[0] != '\0') ? cfg : CFG_DIR_DEFAULT;
-    size_t size = strlen(cfg) + strlen(name) + 16u;
-    char* path = Dmod_Malloc(size);
-    if (path == NULL)
-        return -ENOMEM;
-    Dmod_SnPrintf(path, size, "%s/keyboards/%s.ini", cfg, name);
-    int ret = libkeyboard_load(kb, path);
+    int ret = load_from_cfg(kb, name);
     if (ret == -ENOENT && strcmp(name, DEFAULT_LAYOUT) != 0)
     {
         DMOD_LOG_WARN("libkeyboard: no layout %s, the English one\n", name);
-        Dmod_SnPrintf(path, size, "%s/keyboards/%s.ini", cfg, DEFAULT_LAYOUT);
-        ret = libkeyboard_load(kb, path);
+        ret = load_from_cfg(kb, DEFAULT_LAYOUT);
     }
-    Dmod_Free(path);
     return ret;
 }
 
