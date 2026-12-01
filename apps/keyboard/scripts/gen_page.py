@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates screens/480x800/index.html: the keyboard strip for a color screen (480 x 700: the rent of an application, the keys at the bottom).
+"""Generates screens/480x800/index.html: the keyboard strip for a color screen (480 x 300: the strip that the phone rents for it).
 
 The geometry is fixed here (34 slots in 4 rows, see docs/layout.md), what is on the keys is not: the application sets the properties
 "l0" ... "l33" (the labels of the layer that is shown) and is told of a touch by the event "tap" (the value is the number of the slot).
@@ -8,7 +8,7 @@ Run it from apps/keyboard: python3 scripts/gen_page.py > screens/480x800/index.h
 import glob
 import re
 
-W, H = 480, 700
+W, H = 480, 300
 KBH = 300                           # the height of the keys
 M, G = 8, 8
 KH = (KBH - 2 * M - 3 * G) // 4
@@ -52,7 +52,6 @@ body{margin:0;background:#10131d;color:#fff;font:16px Inter,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none}
 #kb{width:%(W)dpx;height:%(H)dpx;position:relative;overflow:hidden;background:#141a2e}
 #pad{position:absolute;left:0;top:%(TOP)dpx;width:%(W)dpx;height:%(KBH)dpx;background:#1a2138}
-#text{position:absolute;left:24px;top:48px;width:432px;height:44px;text-align:left;font-size:28px;font-weight:600;line-height:44px;color:#e6e9ff}
 .key{position:absolute;height:%(KH)dpx;border-radius:12px;font-size:28px;font-weight:600}
 .lab{position:absolute;left:0;top:0;height:%(KH)dpx;text-align:center;line-height:%(KH)dpx}
 .k{background:#323c5e}
@@ -63,13 +62,12 @@ button{font:inherit;color:inherit;border:0;background:none}
 JS = """
 const $=id=>document.getElementById(id);
 const CHARS=@CHARS@;
-dmod.prop('text','');dmod.onchange('text',()=>{$('text').innerText=dmod.get('text');});
 @PROPS@
 @HANDLERS@
 """.replace("@CHARS@", repr("".join(sorted(chars)))).replace("@PROPS@", "\n".join(props)).replace("@HANDLERS@", "\n".join(handlers))
 
 print('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Keyboard</title>'
       '<link rel="stylesheet" href="../../assets/fonts/inter.css"><style>%s</style></head><body>' % CSS)
-print('<div id="kb"><div id="pad"></div><div id="text"></div>')
+print('<div id="kb"><div id="pad"></div>')
 print("\n".join(keys))
 print('</div><script src="../../assets/dmod.js"></script><script>%s</script></body></html>' % JS)

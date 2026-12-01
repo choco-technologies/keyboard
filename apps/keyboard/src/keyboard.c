@@ -24,8 +24,6 @@
 #define WAIT_MS             100u
 #define DISPLAY_WAIT_MS     10000u
 #define LABEL_PROP_MAX      8
-#define KEY_BACKSPACE       0x2A
-#define PREVIEW_MAX         24u         /* characters of the preview line that fit the page */
 
 /* The rent or the display may be there a moment after this starts */
 static int claim_display(const char* display, const char* view, uint32_t* claim)
@@ -43,54 +41,6 @@ static int claim_display(const char* display, const char* view, uint32_t* claim)
     }
     dmosi_semaphore_destroy(wakeup);
     return ret;
-}
-
-/* The preview: what the keys typed (the keys come back to this application as the events of its own claim, it has the focus of the rent) */
-typedef struct
-{
-    uint32_t chars[PREVIEW_MAX];
-    unsigned count;
-} preview_t;
-
-static size_t encode(uint32_t cp, char* out)
-{
-    if (cp < 0x80u) { out[0] = (char)cp; return 1u; }
-    if (cp < 0x800u) { out[0] = (char)(0xC0u | (cp >> 6)); out[1] = (char)(0x80u | (cp & 0x3Fu)); return 2u; }
-    out[0] = (char)(0xE0u | (cp >> 12));
-    out[1] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
-    out[2] = (char)(0x80u | (cp & 0x3Fu));
-    return 3u;
-}
-
-static void show_preview(uint32_t claim, const preview_t* preview)
-{
-    char text[PREVIEW_MAX * 3u + 1u];
-    size_t length = 0;
-    for (unsigned i = 0; i < preview->count; i++)
-        length += encode(preview->chars[i], &text[length]);
-    text[length] = '\0';
-    (void)libdmview_prop_set_string(claim, "text", text);
-}
-
-/* True when the preview changed */
-static bool preview_event(preview_t* preview, const libdmview_event_t* ev)
-{
-    if (strcmp(ev->name, "char") == 0 && ev->value >= 0x20)
-    {
-        if (preview->count == PREVIEW_MAX)
-        {
-            memmove(preview->chars, preview->chars + 1, (PREVIEW_MAX - 1u) * sizeof(preview->chars[0]));
-            preview->count--;
-        }
-        preview->chars[preview->count++] = (uint32_t)ev->value;
-        return true;
-    }
-    if (strcmp(ev->name, "key") == 0 && ev->value == KEY_BACKSPACE && preview->count > 0)
-    {
-        preview->count--;
-        return true;
-    }
-    return false;
 }
 
 /* The labels of the layer that is on the keys go to the page */
@@ -149,8 +99,6 @@ int main(int argc, char* argv[])
 
     uint32_t shown = libkeyboard_generation(kb) - 1u;       /* (not shown yet) */
     bool running = true;
-    preview_t preview;
-    memset(&preview, 0, sizeof(preview));
     while (running)
     {
         if (shown != libkeyboard_generation(kb))
@@ -167,8 +115,6 @@ int main(int argc, char* argv[])
             (void)libkeyboard_tap(kb, (uint32_t)ev.value);
             running = !libkeyboard_take_close(kb);
         }
-        else if (got == 0 && preview_event(&preview, &ev))
-            show_preview(claim, &preview);
     }
     libkeyboard_destroy(kb);
     (void)libdmview_release(claim);
