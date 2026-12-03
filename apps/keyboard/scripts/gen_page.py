@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;border:0;background:none}
 .k{background:#323c5e}
 .f{background:#242c49;color:#b9c5e8}
 .e{background:linear-gradient(135deg,#7b8cff,#a479c4);color:#fff}
+.key:active{background:#5b6ec8;color:#fff;box-shadow:inset 0 0 0 2px #cdd5ff}
 """ % dict(W=W, H=H, KH=KH, TOP=TOP, KBH=KBH)
 
 JS = """

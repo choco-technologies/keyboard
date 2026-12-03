@@ -28,6 +28,10 @@
 /* The rent or the display may be there a moment after this starts */
 static int claim_display(const char* display, const char* view, uint32_t* claim)
 {
+    /* A named rent already exists when its owner starts us. If it is gone, leave. */
+    if (display != NULL && strchr(display, '/') != NULL)
+        return libdmview_claim(display, view, claim);
+
     dmosi_semaphore_t wakeup = dmosi_semaphore_create(0, 1);
     if (wakeup == NULL)
         return -ENOMEM;
@@ -75,25 +79,34 @@ int main(int argc, char* argv[])
             view = argv[i];
     }
 
-    uint32_t claim = 0;
-    int ret = claim_display(display, view, &claim);
+    if (!Dmod_FileAvailable(view))
+    {
+        DMOD_LOG_ERROR("keyboard: no view %s\n", view);
+        return -ENOENT;
+    }
+
+    /* The keys go through the input device to the current focus. Open it and load the layout before signalling rent.open. */
+    libkeyboard_t kb = libkeyboard_create_for_node(node);
+    if (kb == NULL)
+    {
+        DMOD_LOG_ERROR("keyboard: cannot open %s (is there a dmvinput device?)\n", node);
+        return -ENODEV;
+    }
+    int ret = libkeyboard_load_named(kb, layout);
     if (ret != 0)
     {
-        DMOD_LOG_ERROR("keyboard: cannot claim %s (%d)\n", (display != NULL) ? display : "a display", ret);
+        DMOD_LOG_ERROR("keyboard: no layout %s\n", (layout != NULL) ? layout : "(of the language)");
+        libkeyboard_destroy(kb);
         return ret;
     }
 
-    /* the keys are written to the virtual keyboard of the display: whatever has the focus there gets them */
-    libkeyboard_t kb = libkeyboard_create_for_node(node);
-    if (kb == NULL)
-        DMOD_LOG_ERROR("keyboard: cannot open %s (is there a dmvinput device?)\n", node);
-    if (kb == NULL || libkeyboard_load_named(kb, layout) != 0)
+    uint32_t claim = 0;
+    ret = claim_display(display, view, &claim);
+    if (ret != 0)
     {
-        if (kb != NULL)
-            DMOD_LOG_ERROR("keyboard: no layout %s\n", (layout != NULL) ? layout : "(of the language)");
+        DMOD_LOG_ERROR("keyboard: cannot claim %s (%d)\n", (display != NULL) ? display : "a display", ret);
         libkeyboard_destroy(kb);
-        (void)libdmview_release(claim);
-        return -ENOENT;
+        return ret;
     }
     DMOD_LOG_INFO("keyboard: layout on %s\n", (display != NULL) ? display : "the display");
 
