@@ -217,3 +217,13 @@ DMOD_TEST_STEP(libkeyboard_a_missing_language_is_the_english_layout)
     DMOD_TEST_EXPECT_EQ(libkeyboard_layout_name(g_kb, name, sizeof(name)), 0);
     DMOD_TEST_EXPECT_TRUE(strcmp(name, "en") == 0);
 }
+
+/* The installer puts the files of a module in the directory of the module: <cfg>/keyboards/libkeyboard/<name>.ini */
+DMOD_TEST_STEP(libkeyboard_a_layout_in_the_directory_of_the_module_is_found)
+{
+    open_keyboard("en");
+    DMOD_TEST_EXPECT_EQ(libkeyboard_load_named(g_kb, "inmodule"), 0);
+    char name[LIBKEYBOARD_NAME_MAX];
+    DMOD_TEST_EXPECT_EQ(libkeyboard_layout_name(g_kb, name, sizeof(name)), 0);
+    DMOD_TEST_EXPECT_TRUE(strcmp(name, "inmodule") == 0);
+}

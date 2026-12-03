@@ -1,6 +1,6 @@
 # Layout files
 
-`<cfg>/keyboards/<name>.ini` - `<cfg>` is `/cfg` or the directory in the environment variable `LIBKEYBOARD_CFG_DIR`.
+`<cfg>/keyboards/libkeyboard/<name>.ini` (where the installer puts the files of the module; else `<cfg>/keyboards/<name>.ini`) - `<cfg>` is `/cfg` or the directory in the environment variable `LIBKEYBOARD_CFG_DIR`.
 
 ```ini
 [keyboard]

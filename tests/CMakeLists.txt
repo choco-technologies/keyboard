@@ -23,6 +23,8 @@ target_link_libraries(${DMOD_MODULE_NAME} libkeyboard_if)
 set(LIBKEYBOARD_TEST_CFG "${CMAKE_CURRENT_BINARY_DIR}/cfg")
 file(GLOB _layouts CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/configs/keyboards/*.ini" "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/cfg/keyboards/*.ini")
 file(COPY ${_layouts} DESTINATION "${LIBKEYBOARD_TEST_CFG}/keyboards")
+# (and the one in the directory of the module, where the installer puts the files of a package: keyboards/libkeyboard/)
+file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/cfg/keyboards/libkeyboard/inmodule.ini" DESTINATION "${LIBKEYBOARD_TEST_CFG}/keyboards/libkeyboard")
 target_compile_definitions(${DMOD_MODULE_NAME} PRIVATE LIBKEYBOARD_TEST_CFG="${LIBKEYBOARD_TEST_CFG}")
 
 # Register the test module with ctest - this replays the same two steps CI
