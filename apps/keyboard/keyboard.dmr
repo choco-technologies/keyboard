@@ -8,6 +8,7 @@ version=./${module}_version.txt => ${destination}/${module}_version.txt [origin=
 
 # The view (converted from screens/ by dmod at build time; one variant: the screen 480x800) and the icon of the launcher
 views=./views/480x800 => ${views_dir} [screen=480x800] [default=true] [origin=${views_dir}/480x800]
+views=./views/800x1280 => ${views_dir} [screen=800x1280] [origin=${views_dir}/800x1280]
 icon=./icon.dmvi => ${icons_dir}/${module}.dmvi [origin=${icons_dir}/${module}.dmvi]
 icon=./icon-small.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [origin=${icons_dir}/${module}.dmvi]
 
